@@ -1,0 +1,15 @@
+name: Build Blanto Loud
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --target BlantoLoud_VST3 --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlantoLoud-Windows-VST3
+          path: build/BlantoLoud_artefacts/Release/VST3
