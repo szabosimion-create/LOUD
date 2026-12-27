@@ -28,7 +28,7 @@ juce_add_plugin(BlantoLoud
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE)
 
-target_sources(BlantoLoud PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_sources(BlantoLoud PRIVATE PluginProcessor.cpp PluginEditor.cpp)
 
 target_compile_definitions(BlantoLoud PUBLIC
     JUCE_WEB_BROWSER=0
